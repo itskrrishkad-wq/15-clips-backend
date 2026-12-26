@@ -53,12 +53,14 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  savedReels Reel[]      @relation("SavedReels")
-  adEvents   AdEvent[]
-  reelViews  ReelView[]
-  reelLikes  ReelLike[]
-  reelSaveds ReelSaved[]
-  reports    Report[]
+  savedReels             Reel[]                  @relation("SavedReels")
+  adEvents               AdEvent[]
+  reelViews              ReelView[]
+  reelLikes              ReelLike[]
+  reelSaveds             ReelSaved[]
+  reports                Report[]
+  deviceTokens           DeviceToken[]
+  notificationPreference NotificationPreference?
 }
 
 enum AccountType {
@@ -301,4 +303,75 @@ model Source {
 enum SourceValue {
   YOUTUBE
   INSTAGRAM
+}
+
+model DeviceToken {
+  id       String @id @default(uuid())
+  userId   String
+  token    String @unique
+  platform String
+
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user       User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries NotificationDelivery[]
+
+  @@index([userId, isActive])
+}
+
+model NotificationCampaign {
+  id    String @id @default(uuid())
+  key   String @unique
+  title String
+  body  String
+
+  status      String    @default("PENDING")
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  deliveries NotificationDelivery[]
+}
+
+model NotificationDelivery {
+  id String @id @default(uuid())
+
+  campaignId    String
+  deviceTokenId String
+
+  status String @default("PENDING")
+
+  expoTicketId String? @unique
+  error        String?
+
+  attempts      Int      @default(0)
+  nextAttemptAt DateTime @default(now())
+
+  sentAt      DateTime?
+  deliveredAt DateTime?
+
+  receiptCheckedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  campaign NotificationCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  deviceToken DeviceToken @relation(fields: [deviceTokenId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, deviceTokenId])
+  @@index([status, nextAttemptAt])
+  @@index([campaignId, status])
+  @@index([status, sentAt])
+}
+
+model NotificationPreference {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  dailyNotifications Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

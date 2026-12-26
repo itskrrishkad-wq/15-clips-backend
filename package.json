@@ -22,6 +22,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.3.0",
+    "expo-server-sdk": "^8.1.0",
     "formdata-node": "^6.0.3",
     "google-auth-library": "^10.6.2",
     "jsonwebtoken": "^9.0.3",
