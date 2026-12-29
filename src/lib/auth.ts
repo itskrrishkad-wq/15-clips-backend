@@ -6,10 +6,18 @@ const ACCESS_SECRET = process.env.ACCESS_SECRET!;
 const REFRESH_SECRET = process.env.REFRESH_SECRET!;
 
 export const signAccessToken = (userId: string) => {
+  console.log({ userId });
+  if (!userId) {
+    throw new Error("userId missing");
+  }
   return jwt.sign({ id: userId }, ACCESS_SECRET, { expiresIn: "15m" });
 };
 
 export const signRefreshToken = (userId: string) => {
+  console.log({ userId });
+  if (!userId) {
+    throw new Error("userId missing");
+  }
   return jwt.sign({ id: userId }, REFRESH_SECRET, { expiresIn: "7d" });
 };
 
