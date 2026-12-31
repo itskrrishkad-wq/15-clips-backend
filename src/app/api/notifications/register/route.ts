@@ -34,7 +34,6 @@ export async function POST(req: NextRequest) {
 
     const { token, platform } = await req.json();
 
-    console.log({ decoded, token, platform });
     if (
       typeof token !== "string" ||
       !Expo.isExpoPushToken(token) ||

@@ -19,8 +19,6 @@ export async function PATCH(req: NextRequest) {
 
     const accessToken = authHeader.replace("Bearer ", "");
 
-    console.log({ accessToken });
-
     if (!accessToken) {
       return NextResponse.json({
         success: false,
