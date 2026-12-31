@@ -7,6 +7,8 @@ export const maxDuration = 300;
 export async function POST(req: NextRequest) {
   const authorization = req.headers.get("authorization");
 
+  console.log({ authorization });
+
   if (
     !process.env.CRON_SECRET ||
     authorization !== `Bearer ${process.env.CRON_SECRET}`

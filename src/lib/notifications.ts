@@ -174,7 +174,7 @@ async function sendClaimedDeliveries(campaign: {
     priority: "high",
     channelId: "daily-reminders",
     data: {
-      screen: "/home",
+      screen: "/(tabs)",
       campaignId: campaign.id,
     },
   }));
